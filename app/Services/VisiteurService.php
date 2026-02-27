@@ -24,11 +24,11 @@ class VisiteurService
         }
     }
 
-    public function signOut(){
-        try{
+    public function signOut()
+    {
+        try {
             Session::forget('id_visiteur');
-        }
-        catch (\Exception $exception){
+        } catch (\Exception $exception) {
             return view('errors', compact('exception'));
         }
     }
