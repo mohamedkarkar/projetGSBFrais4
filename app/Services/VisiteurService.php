@@ -8,19 +8,19 @@ use Illuminate\Support\Facades\Session;
 
 class VisiteurService
 {
-    public function signIn($login, $mdp)
+    public function signIn($login, $pwd)
     {
         try {
             $visiteur = Visiteur::where('login_visiteur', $login)->first();
 
-            if ($visiteur && $visiteur->pwd_visiteur === $mdp) {
+            if ($visiteur && password_verify($pwd, $visiteur->pwd_visiteur)) {
                 Session::put('id_visiteur', $visiteur->id_visiteur);
                 Session::put('visiteur', "$visiteur->prenom_visiteur $visiteur->nom_visiteur");
                 return true;
             }
             return false;
         } catch (\Exception $exception) {
-            return view('errors', compact('exception'));
+            return view('error', compact('exception'));
         }
     }
 
@@ -29,7 +29,7 @@ class VisiteurService
         try {
             Session::forget('id_visiteur');
         } catch (\Exception $exception) {
-            return view('errors', compact('exception'));
+            return view('error', compact('exception'));
         }
     }
 }
